@@ -124,7 +124,16 @@ export function Personas() {
 
   return (
     <main>
-      <h1>Personas</h1>
+      <div className="pagina-portada">
+        <div>
+          <h1>Personas</h1>
+          <p>
+            {esRegistrador
+              ? 'Consulta los registros y añade personas con tu firma digital.'
+              : 'Consulta los registros de la cadena según tu nivel de acceso.'}
+          </p>
+        </div>
+      </div>
       {esRegistrador && llave.tipo === 'cargando' && <p>Comprobando tu llave…</p>}
       {esRegistrador && llave.tipo === 'error' && (
         <Alerta>No fue posible comprobar tu llave: {llave.mensaje}</Alerta>
@@ -136,7 +145,13 @@ export function Personas() {
       {esRegistrador && llave.tipo === 'aprobada' && (
         <>
           <Tarjeta aria-label="Nueva persona">
-            <form onSubmit={(e) => void enviar(e)} noValidate aria-label="Crear persona">
+            <h2>Nueva persona</h2>
+            <form
+              className="formulario-columnas"
+              onSubmit={(e) => void enviar(e)}
+              noValidate
+              aria-label="Crear persona"
+            >
               {campo('cedula', 'Cédula')}
               {campo('nombre', 'Nombre')}
               {campo('direccion', 'Dirección')}

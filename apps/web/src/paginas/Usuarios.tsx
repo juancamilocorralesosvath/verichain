@@ -63,10 +63,15 @@ export function Usuarios() {
 
   return (
     <main>
-      <h1>Usuarios</h1>
+      <div className="pagina-portada">
+        <div>
+          <h1>Usuarios</h1>
+          <p>Gestiona las cuentas y sus permisos de acceso al libro mayor.</p>
+        </div>
+      </div>
       <Tarjeta aria-label="Nuevo usuario">
         <h2>Nuevo usuario</h2>
-        <form onSubmit={(e) => void crear(e)}>
+        <form className="formulario-columnas" onSubmit={(e) => void crear(e)}>
           <Campo
             etiqueta="Usuario"
             required

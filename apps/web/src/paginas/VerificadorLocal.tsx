@@ -33,11 +33,12 @@ export function VerificadorLocal() {
 
   return (
     <main>
-      <h1>Verificador independiente</h1>
-      <p>
-        Verifica la cadena exportada aquí mismo, en tu navegador: los archivos no se envían a ningún
-        servidor. No hace falta confiar en el servidor para comprobar la integridad.
-      </p>
+      <div className="pagina-portada">
+        <div>
+          <h1>Verificador independiente</h1>
+          <p>Verifica la cadena exportada en tu navegador. Tus archivos se procesan localmente.</p>
+        </div>
+      </div>
       <Tarjeta aria-label="Archivos a verificar">
         <label>
           Archivo de la cadena (cadena.json){' '}
